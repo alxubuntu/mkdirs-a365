@@ -44,11 +44,6 @@ export type HeroConfig = {
     second: string;
   };
   subtitle: string;
-  label: {
-    text: string;
-    icon: keyof typeof Icons;
-    href: string;
-  };
 };
 
 export type MarketingConfig = {

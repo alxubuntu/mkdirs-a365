@@ -85,6 +85,7 @@ const itemFieldsWithRelated = /* groq */ `
     && defined(publishDate) 
     && forceHidden != true
     && sponsor != true
+    && name != "Mkdirs Example Listing"
     && count(categories[@._ref in ^.^.categories[]._ref]) > 0 && _id != ^._id] 
     | order(publishedDate desc, _createdAt desc) [0...3] {
       ${itemSimpleFields}
@@ -96,7 +97,7 @@ export const itemByIdQuery = defineQuery(`*[_type == "item" && _id == $id][0] {
   ${itemSimpleFields}
 }`);
 
-export const itemInfoBySlugQuery = defineQuery(`*[_type == "item" && slug.current == $slug][0] {
+export const itemInfoBySlugQuery = defineQuery(`*[_type == "item" && slug.current == $slug && name != "Mkdirs Example Listing"][0] {
   ${itemSimpleFields}
 }`);
 
@@ -105,7 +106,7 @@ export const itemFullInfoByIdQuery = defineQuery(`*[_type == "item" && _id == $i
 }`);
 
 export const itemFullInfoBySlugQuery = defineQuery(`*[_type == "item" && slug.current == $slug 
-&& forceHidden != true] [0] {
+&& forceHidden != true && name != "Mkdirs Example Listing"] [0] {
   ${itemFieldsWithRelated}
 }`);
 
@@ -117,7 +118,8 @@ export const itemFullInfoBySlugQuery = defineQuery(`*[_type == "item" && slug.cu
 export const itemListQuery = defineQuery(`*[_type == "item" && defined(slug.current) 
   && defined(publishDate)
   && forceHidden != true
-  && sponsor != true]
+  && sponsor != true
+  && name != "Mkdirs Example Listing"]
   | order(coalesce(featured, false) desc, publishDate desc) {
     ${itemSimpleFields}
 }`);
@@ -137,6 +139,7 @@ export const itemListOfFeaturedQuery = defineQuery(`*[_type == "item" && defined
   && defined(publishDate) 
   && forceHidden != true 
   && sponsor != true
+  && name != "Mkdirs Example Listing"
   && featured == true] 
   | order(coalesce(featured, false) desc, publishDate desc) [0...$count] {
     ${itemSimpleFields}
@@ -145,7 +148,8 @@ export const itemListOfFeaturedQuery = defineQuery(`*[_type == "item" && defined
 export const itemListOfLatestQuery = defineQuery(`*[_type == "item" && defined(slug.current) 
   && defined(publishDate) 
   && forceHidden != true
-  && sponsor != true] 
+  && sponsor != true
+  && name != "Mkdirs Example Listing"]
   | order(coalesce(featured, false) desc, publishDate desc) [0...$count] {
     ${itemSimpleFields}
 }`);
@@ -345,7 +349,7 @@ export const userWithAccountsQuery = defineQuery(`
  * Sitemap Queries
  */
 
-export const itemListQueryForSitemap = groq`*[_type == "item" && defined(slug.current) && defined(publishDate)] | order(_createdAt asc) {
+export const itemListQueryForSitemap = groq`*[_type == "item" && defined(slug.current) && defined(publishDate) && name != "Mkdirs Example Listing"] | order(_createdAt asc) {
   _id,
   _updatedAt,
   "slug": slug.current,

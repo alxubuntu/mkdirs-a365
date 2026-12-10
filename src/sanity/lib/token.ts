@@ -12,7 +12,7 @@ import "server-only";
 // }
 
 export const token = assertValue(
-  process.env.SANITY_API_TOKEN,
+  process.env.SANITY_API_READ_TOKEN ?? process.env.SANITY_API_TOKEN,
   // process.env.NEXT_PUBLIC_SANITY_API_TOKEN,
   "Missing environment variable: SANITY_API_TOKEN",
 );
